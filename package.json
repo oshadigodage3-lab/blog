@@ -1,0 +1,21 @@
+{
+  "name": "blog-platform",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @blog/api\" \"npm run dev --workspace @blog/web\"",
+    "dev:web": "npm run dev --workspace @blog/web",
+    "dev:api": "npm run dev --workspace @blog/api",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
